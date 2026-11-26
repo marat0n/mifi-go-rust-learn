@@ -43,6 +43,8 @@ async fn run_raylib_thread(state: Arc<Mutex<AppState>>) {
         .title("Global Chat")
         .build();
 
+    rl.set_target_fps(60);
+
     while !rl.window_should_close() {
         let messages_history = {
             let state = state.lock().await;
@@ -91,9 +93,9 @@ async fn start_client(state: Arc<Mutex<AppState>>) -> Result<(), String> {
         }
     }
 
-    return Ok(());
+    Ok(())
 }
 
 fn e2s<T>(err: Error) -> Result<T, String> {
-    return Err(err.to_string());
+    Err(err.to_string())
 }
